@@ -2,7 +2,7 @@ Summary:	XML From Plain Text
 Summary(pl.UTF-8):	XML z zwyklego tekstu
 Name:		xfpt
 Version:	0.09
-Release:	1
+Release:	2
 License:	GPL v2
 Group:		Applications/Publishing/XML
 Source0:	ftp://ftp.csx.cam.ac.uk/pub/software/wordprocessing/unix/xfpt/%{name}-%{version}.tar.bz2
