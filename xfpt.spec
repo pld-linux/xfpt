@@ -1,12 +1,19 @@
+#
+# Conditional build:
+%bcond_without	tests	# do not perform "make test"
+#
 Summary:	XML From Plain Text
 Summary(pl.UTF-8):	XML z zwyklego tekstu
 Name:		xfpt
-Version:	0.09
-Release:	2
-License:	GPL v2
+Version:	1.00
+Release:	1
+License:	GPL v2+
 Group:		Applications/Publishing/XML
-Source0:	ftp://ftp.csx.cam.ac.uk/pub/software/wordprocessing/unix/xfpt/%{name}-%{version}.tar.bz2
-# Source0-md5:	35ba1521dc89e68600456ff598463b4f
+Source0:	https://github.com/PhilipHazel/xfpt/archive/refs/tags/%{name}-%{version}.tar.gz
+# Source0-md5:	b4538b265541ed7ec23166117e9d0097
+Patch0:		%{name}-CVE-2024-43700.patch
+URL:		https://github.com/PhilipHazel/xfpt
+%{?with_tests:BuildRequires:	perl-base}
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %description
@@ -29,11 +36,18 @@ aby wygenerować "cytowany" wiersz. Zawiera także makro, które pozwala
 na wyższy poziom pojęcia jak rozdziały, obrazki, tabele,etc.
 
 %prep
-%setup -q
+%setup -q -n %{name}-%{name}-%{version}
+%patch -P0 -p1
 
 %build
 %configure
 %{__make}
+
+%if %{with tests}
+cd testing
+PATH=.:$PATH ./runtest
+cd ..
+%endif
 
 %install
 rm -rf $RPM_BUILD_ROOT
